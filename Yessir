@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quick Passive Page — YourName</title>
+  <meta name="description" content="A tiny page where you can support me, find my top picks, and get freebies." />
+  <style>
+    :root{--maxw:900px;--accent:#1f87ff}
+    body{font-family:Inter,system-ui,Segoe UI,Helvetica,Arial;color:#111;margin:0;padding:40px;display:flex;justify-content:center;background:#f7fafc}
+    .wrap{max-width:var(--maxw);background:#fff;padding:28px;border-radius:12px;box-shadow:0 10px 30px rgba(20,20,30,.06)}
+    h1{margin:0 0 8px;font-size:24px}
+    p.lead{margin:0 0 20px;color:#444}
+    .grid{display:flex;gap:16px;flex-wrap:wrap}
+    .card{flex:1 1 260px;background:#fbfdff;border:1px solid #eef3ff;padding:16px;border-radius:10px}
+    .btn{display:inline-block;background:var(--accent);color:white;padding:10px 14px;border-radius:8px;text-decoration:none}
+    footer{margin-top:18px;color:#666;font-size:14px}
+    .affiliate-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+    .affiliate-list a{display:block;padding:10px;border-radius:8px;border:1px dashed #e6eefc;text-decoration:none;color:#0b3b6f}
+    .small{font-size:13px;color:#777}
+    .top-row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    @media(max-width:620px){.top-row{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top-row">
+      <div>
+        <h1>Your Passive Page</h1>
+        <p class="lead">Support me, check my top picks, or grab the free resource — everything in one place.</p>
+      </div>
+      <div style="text-align:right">
+        <!-- Tip / Donate buttons -->
+        <!-- Replace with your own PayPal / BuyMeACoffee / Stripe links -->
+        <a class="btn" href="YOUR_BMC_LINK" target="_blank" rel="noopener">Buy me a coffee</a>
+        <span style="display:block;margin-top:8px"><a class="small" href="YOUR_PAYPAL_LINK" target="_blank" rel="noopener">Or tip via PayPal</a></span>
+      </div>
+    </div>
+
+    <section style="margin-top:18px">
+      <div class="grid">
+        <div class="card">
+          <h3>Top Recommended Products</h3>
+          <p class="small">If you buy through these links I earn a small commission — no extra cost to you.</p>
+          <ul class="affiliate-list" style="margin-top:12px">
+            <li><a href="YOUR_AFFILIATE_LINK_1" target="_blank" rel="noopener">Best budget gadget — Buy now</a></li>
+            <li><a href="YOUR_AFFILIATE_LINK_2" target="_blank" rel="noopener">Top pick for beginners — Buy now</a></li>
+            <li><a href="YOUR_AFFILIATE_LINK_3" target="_blank" rel="noopener">Pro pick — Buy now</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Free Download</h3>
+          <p class="small">Sign up to get a free PDF guide or template. People who sign up are high-value — use it to sell later.</p>
+          <form id="leadForm" onsubmit="event.preventDefault();signup()">
+            <input id="email" type="email" placeholder="Your email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc" />
+            <div style="margin-top:10px">
+              <button class="btn" type="submit">Get the free PDF</button>
+            </div>
+            <p id="msg" class="small" style="margin-top:8px;display:none"></p>
+          </form>
+
+          <p style="margin-top:12px" class="small">You can also support the page:</p>
+          <!-- AD PLACEHOLDER: swap with real ad code (e.g., Google AdSense script) -->
+          <div id="ad" style="margin-top:8px;padding:12px;border-radius:8px;background:#fff7f0;border:1px solid #fff0e6;color:#7a3a00">Ad space placeholder — insert AdSense or other ad code here.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="small">Privacy: I never sell your email. This page uses affiliate links. Replace placeholders in the HTML with your actual links before publishing.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Simple fake signup: replace with Airtable/Form or Mailchimp integration
+    function signup(){
+      const email = document.getElementById('email').value;
+      const msg = document.getElementById('msg');
+      // For now, store in localStorage (temporary). Replace with fetch() to your form endpoint.
+      let list = JSON.parse(localStorage.getItem('leads')||'[]');
+      list.push({email:email,date:new Date().toISOString()});
+      localStorage.setItem('leads', JSON.stringify(list));
+      msg.style.display='block';
+      msg.textContent = 'Thanks — check your inbox (simulation). Paste lead-storage code to capture real emails.';
+      document.getElementById('email').value='';
+    }
+  </script>
+
+  <!-- OPTIONAL: Example Google AdSense snippet (commented). For real ads, sign up for AdSense and paste your script. -->
+  <!--
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR_ADSENSE_CLIENT_ID"
+     crossorigin="anonymous"></script>
+  -->
+</body>
+</html>
